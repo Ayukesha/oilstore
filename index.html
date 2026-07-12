@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Oils - Premium Natural Remedies</title>
+    <!-- REPLACE: Update favicon with your own logo -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo 1: Product 1 Brand -->
+            <!-- REPLACE: src="your-logo-1.png" with your actual Product 1 logo image -->
+            <div class="logo-wrapper">
+                <img src="https://via.placeholder.com/120x50/2d6a4f/ffffff?text=HERBAL+OIL+1" alt="Herbal Oil Product 1 Logo" class="logo logo-1" id="logo1">
+                <span class="logo-label">Product 1</span>
+            </div>
+
+            <!-- Center Brand Title -->
+            <div class="brand-center">
+                <h1 class="brand-title">🌿 Herbal Remedies</h1>
+                <p class="brand-subtitle">100% Natural & Pure</p>
+            </div>
+
+            <!-- Logo 2: Product 2 Brand -->
+            <!-- REPLACE: src="your-logo-2.png" with your actual Product 2 logo image -->
+            <div class="logo-wrapper">
+                <img src="https://via.placeholder.com/120x50/1b4965/ffffff?text=HERBAL+OIL+2" alt="Herbal Oil Product 2 Logo" class="logo logo-2" id="logo2">
+                <span class="logo-label">Product 2</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== PRODUCT SWITCHER ==================== -->
+    <section class="switcher-section" id="switcherSection">
+        <div class="switcher-container">
+            <p class="switcher-label">Choose Your Product:</p>
+            <div class="toggle-switch">
+                <button class="switch-btn active" id="btnProduct1" onclick="switchProduct(1)">
+                    <span class="switch-icon">🌿</span>
+                    <span class="switch-text">Herbal Oil 1</span>
+                </button>
+                <button class="switch-btn" id="btnProduct2" onclick="switchProduct(2)">
+                    <span class="switch-icon">💧</span>
+                    <span class="switch-text">Herbal Oil 2</span>
+                </button>
+                <div class="switch-indicator" id="switchIndicator"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HERO / PRODUCT IMAGE ==================== -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="product-badge" id="productBadge">Premium Quality</div>
+                <h2 class="product-name" id="productName">Ayurvedic Herbal Relief Oil</h2>
+                <p class="product-description" id="productDescription">
+                    A powerful blend of traditional herbs formulated to provide natural relief and rejuvenation. 
+                    Made with 100% organic ingredients sourced from the finest herbal gardens.
+                </p>
+                <div class="product-features">
+                    <div class="feature"><span>✓</span> 100% Organic</div>
+                    <div class="feature"><span>✓</span> No Chemicals</div>
+                    <div class="feature"><span>✓</span> Lab Tested</div>
+                    <div class="feature"><span>✓</span> Fast Relief</div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- REPLACE: src="your-product-1-image.jpg" with your actual product photo -->
+                <img src="https://via.placeholder.com/500x600/2d6a4f/ffffff?text=Product+Image+1" alt="Product Image" class="product-image" id="productImage">
+                <div class="image-glow" id="imageGlow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section class="pricing-section" id="pricingSection">
+        <div class="section-header">
+            <h2 class="section-title">Choose Your Size</h2>
+            <p class="section-subtitle">Select the perfect quantity for your needs</p>
+        </div>
+
+        <div class="pricing-cards">
+            <!-- Card 1: 50ML -->
+            <div class="price-card" data-size="50ML">
+                <div class="card-badge">Popular</div>
+                <div class="card-header">
+                    <h3 class="size-label">50 ML</h3>
+                    <p class="size-desc">Trial Pack</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">Rs.</span>
+                    <span class="amount">990</span>
+                    <span class="unit">/=</span>
+                </div>
+                <div class="quantity-control">
+                    <button class="qty-btn minus" onclick="updateQuantity('50ML', -1)">−</button>
+                    <span class="qty-number" id="qty-50ML">1</span>
+                    <button class="qty-btn plus" onclick="updateQuantity('50ML', 1)">+</button>
+                </div>
+                <button class="buy-btn" onclick="buyNow('50ML', 990)">
+                    <span class="btn-text">Buy Now</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <!-- Card 2: 100ML -->
+            <div class="price-card featured" data-size="100ML">
+                <div class="card-badge best">Best Value</div>
+                <div class="card-header">
+                    <h3 class="size-label">100 ML</h3>
+                    <p class="size-desc">Standard Pack</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">Rs.</span>
+                    <span class="amount">1,990</span>
+                    <span class="unit">/=</span>
+                </div>
+                <div class="quantity-control">
+                    <button class="qty-btn minus" onclick="updateQuantity('100ML', -1)">−</button>
+                    <span class="qty-number" id="qty-100ML">1</span>
+                    <button class="qty-btn plus" onclick="updateQuantity('100ML', 1)">+</button>
+                </div>
+                <button class="buy-btn" onclick="buyNow('100ML', 1990)">
+                    <span class="btn-text">Buy Now</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <!-- Card 3: 200ML -->
+            <div class="price-card" data-size="200ML">
+                <div class="card-badge">Family Pack</div>
+                <div class="card-header">
+                    <h3 class="size-label">200 ML</h3>
+                    <p class="size-desc">Family Pack</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">Rs.</span>
+                    <span class="amount">2,990</span>
+                    <span class="unit">/=</span>
+                </div>
+                <div class="quantity-control">
+                    <button class="qty-btn minus" onclick="updateQuantity('200ML', -1)">−</button>
+                    <span class="qty-number" id="qty-200ML">1</span>
+                    <button class="qty-btn plus" onclick="updateQuantity('200ML', 1)">+</button>
+                </div>
+                <button class="buy-btn" onclick="buyNow('200ML', 2990)">
+                    <span class="btn-text">Buy Now</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ORDER NOW BUTTON -->
+        <div class="order-now-wrapper">
+            <button class="order-now-btn" id="orderNowBtn" onclick="orderNow()">
+                <span class="order-icon">📱</span>
+                <span class="order-text">ORDER NOW via WhatsApp</span>
+                <span class="order-subtext">Click to send your order instantly</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS ==================== -->
+    <section class="reviews-section" id="reviewsSection">
+        <div class="section-header">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from real people</p>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+            <!-- REPLACE: Update customer images and reviews with real ones -->
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Amazing product! I have been using this oil for 2 weeks and the results are incredible. My joint pain has reduced significantly."</p>
+                <div class="reviewer">
+                    <!-- REPLACE: src="customer-1.jpg" -->
+                    <img src="https://via.placeholder.com/60x60/cccccc/666666?text=C1" alt="Customer" class="reviewer-img">
+                    <div class="reviewer-info">
+                        <h4 class="reviewer-name">Nimal Perera</h4>
+                        <p class="reviewer-location">Colombo, Sri Lanka</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best herbal oil I have ever used. The quality is outstanding and the delivery was very fast. Highly recommended!"</p>
+                <div class="reviewer">
+                    <!-- REPLACE: src="customer-2.jpg" -->
+                    <img src="https://via.placeholder.com/60x60/cccccc/666666?text=C2" alt="Customer" class="reviewer-img">
+                    <div class="reviewer-info">
+                        <h4 class="reviewer-name">Kamala Silva</h4>
+                        <p class="reviewer-location">Kandy, Sri Lanka</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Very effective for muscle relaxation. The natural fragrance is soothing. Will definitely order again."</p>
+                <div class="reviewer">
+                    <!-- REPLACE: src="customer-3.jpg" -->
+                    <img src="https://via.placeholder.com/60x60/cccccc/666666?text=C3" alt="Customer" class="reviewer-img">
+                    <div class="reviewer-info">
+                        <h4 class="reviewer-name">Sunil Fernando</h4>
+                        <p class="reviewer-location">Galle, Sri Lanka</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCT GALLERY ==================== -->
+    <section class="gallery-section" id="gallerySection">
+        <div class="section-header">
+            <h2 class="section-title">Product Gallery</h2>
+            <p class="section-subtitle">See the quality and results for yourself</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- REPLACE: Replace all placeholder images with your real product photos -->
+            
+            <!-- Gallery Item 1: Product Photo -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d6a4f/ffffff?text=Product+Photo+1" alt="Product Photo" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Product View</span>
+                </div>
+            </div>
+
+            <!-- Gallery Item 2: Product Photo -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/40916c/ffffff?text=Product+Photo+2" alt="Product Photo" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Close Up</span>
+                </div>
+            </div>
+
+            <!-- Gallery Item 3: Before/After -->
+            <div class="gallery-item before-after">
+                <img src="https://via.placeholder.com/400x300/52b788/ffffff?text=Before+%26+After" alt="Before and After" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Before & After</span>
+                </div>
+            </div>
+
+            <!-- Gallery Item 4: Customer Usage -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/74c69d/ffffff?text=Customer+Usage" alt="Customer Usage" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Customer Usage</span>
+                </div>
+            </div>
+
+            <!-- Gallery Item 5: Packaging -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/95d5b2/ffffff?text=Packaging" alt="Packaging" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Premium Packaging</span>
+                </div>
+            </div>
+
+            <!-- Gallery Item 6: Ingredients -->
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/d8f3dc/333333?text=Natural+Ingredients" alt="Ingredients" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Natural Ingredients</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🌿 Herbal Remedies</h3>
+                <p>100% Natural | Premium Quality | Trusted by Thousands</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" onclick="showComingSoon()">About Us</a>
+                <a href="#" onclick="showComingSoon()">Contact</a>
+                <a href="#" onclick="showComingSoon()">Shipping Info</a>
+                <a href="#" onclick="showComingSoon()">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Herbal Remedies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
